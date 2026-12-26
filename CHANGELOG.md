@@ -1,5 +1,10 @@
 # Release Notes
 
+## 3.1 – 26.12.2026
+
+- Lässt sich auf Tablet und Computer als App installieren, mit eigenem Symbol und im Vollbild
+- Läuft nach dem ersten Öffnen auch ohne Internet
+
 ## 3.0 – 26.12.2026
 
 - Duell zu zweit: beide spielen dieselbe Runde, mit Siegerehrung und Revanche

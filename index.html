@@ -5,6 +5,10 @@
 <title>Möwenalarm</title>
 <meta name="claude:search" content="Möwenalarm ist ein buntes Geschicklichkeitsspiel im Browser: 90 Sekunden lang wirft man Wasserbomben auf freche Möwen in einem gezeichneten Hafen. Man schwenkt durch die Szene, sammelt Serien, rettet geklautes Essen und findet ein Geheimnis. Am Ende kommt die Möwenkönigin, es gibt ein Duell zu zweit und ein Sammelheft mit Abzeichen. Schießbuden-Spiel, Arcade, Tablet und Computer, mit Bestenliste.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#137a8c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Titan+One&display=swap">
 <style>
 :root{color-scheme:light;--tinte:#17304a;--rot:#e2452f;--creme:#fff3d6;--gelb:#ffc531;--see:#137a8c}
@@ -80,7 +84,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
       <div><canvas data-z="papagei" width="300" height="210"></canvas><b>Papageitaucher</b>Nicht treffen!</div>
     </div>
     <p id="hilfe"></p>
-    <div class="reihe"><button class="knopf" id="los">Los geht’s</button><button class="knopf zwei" id="zeigDuell">Duell zu zweit</button><button class="knopf zwei" id="zeigHeft">Sammelheft</button><button class="knopf zwei" id="zeigBest">Bestenliste</button></div>
+    <div class="reihe"><button class="knopf" id="los">Los geht’s</button><button class="knopf zwei" id="zeigDuell">Duell zu zweit</button><button class="knopf zwei" id="zeigHeft">Sammelheft</button><button class="knopf zwei" id="zeigBest">Bestenliste</button><button class="knopf zwei" id="app" hidden>Als App installieren</button></div>
   </div>
 </section>
 
@@ -940,6 +944,13 @@ klick('ton',()=>{stumm=!stumm;merk('stumm',stumm);tonBild()});
 klick('voll',()=>{const d=document;try{(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen())?.catch(()=>{})}catch{}});
 if(!document.fullscreenEnabled)$('voll').hidden=true;
 $('name').addEventListener('input',()=>{const n=$('name').value;merk('name',n);if(eintrag){eintrag.n=n;merk('beste',beste);liste()}});
+
+/* ---------- Als App installieren ---------- */
+let angebot=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();angebot=e;$('app').hidden=false});
+addEventListener('appinstalled',()=>{angebot=null;$('app').hidden=true});
+klick('app',async()=>{if(!angebot)return;const a=angebot;angebot=null;$('app').hidden=true;try{await a.prompt()}catch{}});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* ---------- Los ---------- */
 $('hilfe').textContent=matchMedia('(pointer:coarse)').matches?'Tippen wirft, Wischen schaut sich um, der Eimer lädt nach. Und lies mal das Brett auf dem Steg …':'Klicken wirft, die Maus am Rand oder die Pfeiltasten schwenken, Leertaste oder Rechtsklick lädt nach. Und lies mal das Brett auf dem Steg …';
