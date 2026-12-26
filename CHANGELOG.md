@@ -1,5 +1,12 @@
 # Release Notes
 
+## 3.0 – 26.12.2026
+
+- Duell zu zweit: beide spielen dieselbe Runde, mit Siegerehrung und Revanche
+- Sammelheft mit 12 Abzeichen, neuen Schleudern und Wasserbomben
+- Möwenkönigin als Endgegnerin
+- Behoben: Fliegende Papageitaucher waren unsichtbar
+
 ## 2.0 – 26.12.2026
 
 - Neuer gemalter Trickfilm-Look mit Licht, Schatten und Struktur
