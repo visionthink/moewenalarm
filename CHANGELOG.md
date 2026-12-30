@@ -1,5 +1,10 @@
 # Release Notes
 
+## 3.2 – 30.12.2026
+
+- Läuft auf Tablets deutlich flüssiger: Möwen, Wellen und Wimpel werden sparsamer gemalt
+- Bildschärfe auf Touchgeräten leicht verringert und schneller an langsame Geräte angepasst
+
 ## 3.1 – 26.12.2026
 
 - Lässt sich auf Tablet und Computer als App installieren, mit eigenem Symbol und im Vollbild
